@@ -1,0 +1,27 @@
+{
+  "name": "@svc/ingestion-service",
+  "version": "1.0.0",
+  "description": "Receives raw data (surveys, reports, uploads) and publishes to Pub/Sub",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "npx ts-node src/index.ts",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@svc/shared": "file:../../shared",
+    "express": "^5.1.0",
+    "cors": "^2.8.5",
+    "multer": "^1.4.5-lts.1",
+    "uuid": "^11.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "@types/node": "^22.0.0",
+    "@types/express": "^5.0.0",
+    "@types/cors": "^2.8.17",
+    "@types/multer": "^1.4.12",
+    "@types/uuid": "^10.0.0",
+    "ts-node": "^10.9.2"
+  }
+}

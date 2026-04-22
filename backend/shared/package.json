@@ -1,0 +1,23 @@
+{
+  "name": "@svc/shared",
+  "version": "1.0.0",
+  "description": "Shared types, utilities, and service clients for all backend services",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch"
+  },
+  "dependencies": {
+    "@google-cloud/pubsub": "^4.9.0",
+    "@google-cloud/storage": "^7.14.0",
+    "express": "^5.2.1",
+    "firebase-admin": "^13.0.0",
+    "geofire-common": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}

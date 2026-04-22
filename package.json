@@ -1,0 +1,29 @@
+{
+  "name": "smart-volunteer-coordination",
+  "version": "1.0.0",
+  "description": "Backend infrastructure for Smart Volunteer Coordination System",
+  "private": true,
+  "scripts": {
+    "emulators": "firebase emulators:start",
+    "emulators:export": "firebase emulators:export ./emulator-data",
+    "build:shared": "cd backend/shared && npm run build",
+    "build:all": "npm run build:shared && cd backend/services/ingestion-service && npm run build && cd ../volunteer-service && npm run build && cd ../needs-service && npm run build && cd ../dispatch-service && npm run build",
+    "dev:ingestion": "cd backend/services/ingestion-service && npm run dev",
+    "dev:volunteer": "cd backend/services/volunteer-service && npm run dev",
+    "dev:needs": "cd backend/services/needs-service && npm run dev",
+    "dev:dispatch": "cd backend/services/dispatch-service && npm run dev"
+  },
+  "keywords": [
+    "volunteer",
+    "coordination",
+    "ngo",
+    "social-impact"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^25.5.2",
+    "firebase-admin": "^13.7.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.2"
+  }
+}

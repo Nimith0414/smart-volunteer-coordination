@@ -1,0 +1,132 @@
+# Cloud Build configuration for deploying all 4 microservices
+# This file tells Google Cloud Build how to build and deploy each service
+
+steps:
+  # ============================================================
+  # BUILD ALL 4 SERVICE IMAGES
+  # ============================================================
+
+  # Build Ingestion Service
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-f'
+      - 'backend/services/ingestion-service/Dockerfile'
+      - '-t'
+      - 'asia-south1-docker.pkg.dev/$PROJECT_ID/svc-images/ingestion-service:latest'
+      - '.'
+
+  # Build Volunteer Service
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-f'
+      - 'backend/services/volunteer-service/Dockerfile'
+      - '-t'
+      - 'asia-south1-docker.pkg.dev/$PROJECT_ID/svc-images/volunteer-service:latest'
+      - '.'
+
+  # Build Needs Service
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-f'
+      - 'backend/services/needs-service/Dockerfile'
+      - '-t'
+      - 'asia-south1-docker.pkg.dev/$PROJECT_ID/svc-images/needs-service:latest'
+      - '.'
+
+  # Build Dispatch Service
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-f'
+      - 'backend/services/dispatch-service/Dockerfile'
+      - '-t'
+      - 'asia-south1-docker.pkg.dev/$PROJECT_ID/svc-images/dispatch-service:latest'
+      - '.'
+
+  # ============================================================
+  # PUSH ALL IMAGES TO ARTIFACT REGISTRY
+  # ============================================================
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'asia-south1-docker.pkg.dev/$PROJECT_ID/svc-images/ingestion-service:latest']
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'asia-south1-docker.pkg.dev/$PROJECT_ID/svc-images/volunteer-service:latest']
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'asia-south1-docker.pkg.dev/$PROJECT_ID/svc-images/needs-service:latest']
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'asia-south1-docker.pkg.dev/$PROJECT_ID/svc-images/dispatch-service:latest']
+
+  # ============================================================
+  # DEPLOY TO CLOUD RUN
+  # ============================================================
+
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'ingestion-service'
+      - '--image'
+      - 'asia-south1-docker.pkg.dev/$PROJECT_ID/svc-images/ingestion-service:latest'
+      - '--region'
+      - 'asia-south1'
+      - '--allow-unauthenticated'
+      - '--set-env-vars'
+      - 'GCP_PROJECT=$PROJECT_ID'
+
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'volunteer-service'
+      - '--image'
+      - 'asia-south1-docker.pkg.dev/$PROJECT_ID/svc-images/volunteer-service:latest'
+      - '--region'
+      - 'asia-south1'
+      - '--allow-unauthenticated'
+      - '--set-env-vars'
+      - 'GCP_PROJECT=$PROJECT_ID'
+
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'needs-service'
+      - '--image'
+      - 'asia-south1-docker.pkg.dev/$PROJECT_ID/svc-images/needs-service:latest'
+      - '--region'
+      - 'asia-south1'
+      - '--allow-unauthenticated'
+      - '--set-env-vars'
+      - 'GCP_PROJECT=$PROJECT_ID'
+
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'dispatch-service'
+      - '--image'
+      - 'asia-south1-docker.pkg.dev/$PROJECT_ID/svc-images/dispatch-service:latest'
+      - '--region'
+      - 'asia-south1'
+      - '--allow-unauthenticated'
+      - '--set-env-vars'
+      - 'GCP_PROJECT=$PROJECT_ID'
+
+# Push container images to Artifact Registry
+images:
+  - 'asia-south1-docker.pkg.dev/$PROJECT_ID/svc-images/ingestion-service:latest'
+  - 'asia-south1-docker.pkg.dev/$PROJECT_ID/svc-images/volunteer-service:latest'
+  - 'asia-south1-docker.pkg.dev/$PROJECT_ID/svc-images/needs-service:latest'
+  - 'asia-south1-docker.pkg.dev/$PROJECT_ID/svc-images/dispatch-service:latest'
+
+timeout: '1800s'
